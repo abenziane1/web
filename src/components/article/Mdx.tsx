@@ -3,6 +3,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import type { ComponentProps, ReactNode } from "react";
 import { slugify } from "@/lib/content/slugify";
+import { isPublishedHref } from "@/lib/content/articles";
 import { Pending } from "@/components/ui/Pending";
 import { AdSlot } from "@/components/ads/AdSlot";
 
@@ -14,6 +15,10 @@ function textOf(node: ReactNode): string {
 }
 
 function A({ href = "", children, ...rest }: ComponentProps<"a">) {
+  // Enlaces a guías que aún son borrador: se muestran como texto para no dar 404
+  if (href.startsWith("/") && !isPublishedHref(href.split("#")[0] ?? href)) {
+    return <span>{children}</span>;
+  }
   if (href.startsWith("/") || href.startsWith("#")) {
     return (
       <Link href={href} {...rest}>

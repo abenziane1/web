@@ -30,8 +30,8 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
-      <PageHeader title={c.title} intro={c.intro} crumbs={[{ name: c.name, href: `/${c.slug}/` }]} />
-      <div className="container-page mt-10">
+      <PageHeader tone="spot" title={c.title} intro={c.intro} crumbs={[{ name: c.name, href: `/${c.slug}/` }]} />
+      <div className="container-page mt-12">
         <h2 className="sr-only">Artículos</h2>
         <CategoryListing category={c} articles={items} page={1} totalPages={totalPages} />
         <SectionText sectionKey={c.slug} className="mt-14" />

@@ -2,7 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { categories } from "@/config/categories";
-import { getAllArticles, getArticlesByCategory } from "@/lib/content/articles";
+import { getAllArticles, getArticlesByCategory, isPublishedHref } from "@/lib/content/articles";
+import { FlowDiagram } from "@/components/home/FlowDiagram";
+
+const flowGuide = "/automatizaciones/guardar-adjuntos-del-correo-automaticamente/";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { SearchBox } from "@/components/search/SearchBox";
 import { personMap } from "@data/authors";
@@ -21,44 +24,60 @@ const checks = [
 ];
 
 export default function HomePage() {
-  const latest = getAllArticles().slice(0, 5);
+  const articles = getAllArticles();
+  const latest = articles.slice(0, 5);
   const author = personMap["redaccion"];
 
   return (
     <>
-      {/* PORTADA DEL MANUAL */}
-      <section className="border-b border-line">
-        <div className="container-page grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+      {/* PORTADA DEL MANUAL: tapa a todo color */}
+      <section className="relative overflow-hidden bg-spot text-white">
+        <div className="container-page grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-12 lg:py-24">
           <div>
-            <h1 className="display max-w-[16ch] text-[2.5rem] leading-[1.02] text-ink sm:text-[3.5rem] lg:text-[4rem]">
-              Manual práctico de IA y digitalización para pymes
+            <h1 className="display max-w-[16ch] text-[2.9rem] leading-[0.98] sm:text-[4rem] lg:text-[4.6rem]">
+              La IA y el software de tu oficina, explicados como un manual.
             </h1>
-            <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-muted sm:text-xl">
-              Qué funciona y qué no al llevar la inteligencia artificial, las automatizaciones y el software de gestión
-              a una oficina pequeña. Escrito por un técnico que lo implanta cada semana.
+            <p className="mt-7 max-w-[50ch] text-lg leading-relaxed text-[#DCE9F8] sm:text-xl">
+              Guías paso a paso para autónomos y pymes: qué herramienta elegir, qué se puede automatizar y qué cambia
+              con la normativa. Escritas por un técnico que lo implanta cada semana.
             </p>
             <div className="mt-9 max-w-xl">
-              <SearchBox size="lg" />
+              <SearchBox size="lg" tone="inverse" />
             </div>
-          </div>
-
-          <aside aria-labelledby="antes-de-empezar" className="self-start rounded-md border border-line bg-surface">
-            <h2 id="antes-de-empezar" className="border-b border-line px-6 py-3.5 text-[1.05rem] font-bold text-ink">
-              Antes de digitalizar algo
-            </h2>
-            <ol className="divide-y divide-line">
-              {checks.map((c, i) => (
-                <li key={c.q} className="grid grid-cols-[2rem_1fr] gap-3 px-6 py-4">
-                  <span className="mt-0.5 grid h-7 w-7 place-items-center rounded-full border-[1.5px] border-spot font-[family-name:var(--font-archivo)] text-sm font-bold text-spot tabular">
-                    {i + 1}
-                  </span>
-                  <p className="text-[0.98rem] leading-relaxed text-text">
-                    <strong className="font-semibold text-ink">{c.q}</strong> {c.a}
-                  </p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {categories.slice(0, 5).map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    href={`/${c.slug}/`}
+                    className="inline-flex rounded-full border border-white/35 px-3.5 py-1.5 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-spot"
+                  >
+                    {c.name}
+                  </Link>
                 </li>
               ))}
-            </ol>
-          </aside>
+            </ul>
+          </div>
+          <FlowDiagram guideHref={isPublishedHref(flowGuide) ? flowGuide : undefined} />
+        </div>
+      </section>
+
+      {/* TRES PREGUNTAS */}
+      <section aria-labelledby="antes-de-empezar" className="border-b border-line">
+        <div className="container-page py-12 sm:py-14">
+          <h2 id="antes-de-empezar" className="display text-2xl text-ink sm:text-[1.9rem]">
+            Antes de digitalizar algo, tres preguntas
+          </h2>
+          <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-10">
+            {checks.map((c, i) => (
+              <li key={c.q} className="grid grid-cols-[3rem_1fr] gap-4">
+                <span className="display grid h-12 w-12 place-items-center rounded-full bg-spot text-xl text-white tabular">{i + 1}</span>
+                <p className="text-[1.02rem] leading-relaxed text-text">
+                  <strong className="block text-[1.1rem] font-bold text-ink">{c.q}</strong>
+                  {c.a}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -69,7 +88,7 @@ export default function HomePage() {
             Índice
           </h2>
           <p className="text-sm text-muted">
-            {getAllArticles().length} guías publicadas · actualizado el {latest[0] ? formatDate(latest[0].updated) : "—"}
+            {articles.length} guías publicadas · actualizado el {latest[0] ? formatDate(latest[0].updated) : "—"}
           </p>
         </div>
 

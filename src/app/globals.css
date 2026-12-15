@@ -222,3 +222,44 @@
 .manual-prose :not(pre) > code::after {
   content: none;
 }
+
+/* ---------- Lámina de portada ---------- */
+.lamina-texto {
+  fill: #fff;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 15px;
+  font-weight: 650;
+}
+.lamina-num {
+  fill: #fff;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+}
+.flow-line {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: dibujar 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+.flow-line-2 {
+  animation-delay: 0.9s;
+}
+.flow-doc {
+  offset-path: path("M150 112 H236 Q254 112 254 130 V300 Q254 328 282 328 H330");
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+  animation: recorrer 5s cubic-bezier(0.65, 0, 0.35, 1) 1.6s infinite;
+}
+@keyframes dibujar {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes recorrer {
+  0% { offset-distance: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  55% { offset-distance: 100%; opacity: 1; }
+  70%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-line { stroke-dashoffset: 0; animation: none; }
+  .flow-doc { animation: none; offset-distance: 100%; }
+}
