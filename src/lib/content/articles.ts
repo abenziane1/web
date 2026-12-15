@@ -5,7 +5,6 @@ import matter from "gray-matter";
 import { cache } from "react";
 import { isCategorySlug, type CategorySlug } from "@/config/categories";
 import { siteConfig } from "@/config/site";
-import { taxModels } from "@data/tax-models";
 import { slugify } from "./slugify";
 import type { Article, ArticleFrontmatter, Heading } from "./types";
 
@@ -148,7 +147,3 @@ export function isPublishedHref(href: string): boolean {
   return !getHiddenDraftHrefs().has(href);
 }
 
-/** Modelos de Hacienda sin enlace a guías que todavía son borrador. */
-export function getPublishedTaxModels(): typeof taxModels {
-  return taxModels.map((m) => (m.href && !isPublishedHref(m.href) ? { ...m, href: null } : m));
-}

@@ -3,7 +3,7 @@ import type { Category } from "@/config/categories";
 import type { Article } from "@/lib/content/types";
 import { ArticleCard } from "@/components/article/ArticleCard";
 
-export const PAGE_SIZE = 24;
+export const PAGE_SIZE = 1000;
 
 export function paginate<T>(items: T[], page: number) {
   const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
@@ -11,7 +11,7 @@ export function paginate<T>(items: T[], page: number) {
 }
 
 export function pageHref(category: Category, page: number) {
-  return page <= 1 ? `/${category.slug}/` : `/${category.slug}/pagina/${page}/`;
+  return `/${category.slug}/`;
 }
 
 export function CategoryListing({

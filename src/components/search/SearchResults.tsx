@@ -8,10 +8,7 @@ import type { SearchItem, SearchItemType } from "@/lib/search/types";
 import { trackEvent } from "@/lib/analytics";
 
 const typeLabel: Record<SearchItemType, string> = {
-  herramienta: "Herramienta",
   articulo: "Artículo",
-  modelo: "Modelo de Hacienda",
-  gasto: "Gasto deducible",
   categoria: "Sección",
 };
 
@@ -32,7 +29,7 @@ export function SearchResults({ index }: { index: SearchItem[] }) {
     }
   }, [q, list]);
 
-  if (!q) return <p className="text-muted">Escribe lo que necesitas: un impuesto, un modelo, un gasto o una calculadora.</p>;
+  if (!q) return <p className="text-muted">Escribe lo que necesitas: una herramienta, una tarea que quieras automatizar o una duda sobre el Kit Digital.</p>;
   return (
     <div>
       <p className="text-sm text-muted" aria-live="polite">
@@ -40,9 +37,9 @@ export function SearchResults({ index }: { index: SearchItem[] }) {
       </p>
       {list.length === 0 ? (
         <p className="mt-4 text-text">
-          Prueba con otras palabras, como «IVA», «modelo 130» o «ordenador», o consulta las{" "}
-          <Link href="/herramientas/" className="underline">
-            calculadoras
+          Prueba con otras palabras, como «ChatGPT», «Verifactu» o «copias de seguridad», o vuelve a la{" "}
+          <Link href="/" className="underline">
+            portada
           </Link>
           .
         </p>

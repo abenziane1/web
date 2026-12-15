@@ -8,7 +8,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 
 export const metadata: Metadata = buildMetadata({
   title: "Buscar",
-  description: "Busca artículos, modelos de Hacienda, calculadoras y gastos deducibles.",
+  description: "Busca artículos sobre IA, automatizaciones, Kit Digital y software de gestión.",
   path: "/buscar/",
   noindex: true,
 });

@@ -1,0 +1,77 @@
+---
+title: "Power Automate, Make, n8n o Zapier: cuál elegir"
+description: "Comparativa práctica para una oficina pequeña: en qué encaja cada herramienta, dónde se guardan los datos, cómo cobra y qué conocimientos pide."
+slug: "power-automate-make-n8n-zapier"
+published: "2026-12-15"
+updated: "2026-12-15"
+reviewedAt: null
+author: "redaccion"
+reviewer: null
+draft: true
+featured: false
+tool: null
+keywords: ["power automate vs make", "n8n vs zapier", "herramienta automatización pyme", "automatizar sin programar", "n8n autoalojado"]
+sources: [{"title": "Microsoft Power Automate", "url": "https://www.microsoft.com/es-es/power-platform/products/power-automate"}, {"title": "Make", "url": "https://www.make.com/"}, {"title": "n8n", "url": "https://n8n.io/"}, {"title": "Zapier", "url": "https://zapier.com/"}]
+quickAnswer: "Si tu empresa usa Microsoft 365, empieza por Power Automate: está pensado para Outlook, SharePoint, Excel y Teams. Si usas herramientas variadas en la nube, Make o Zapier son más fáciles de conectar. n8n es la opción para quien quiere controlar dónde se ejecutan los flujos o tiene muchos, pero necesita a alguien técnico que lo mantenga."
+steps: []
+commonMistakes: []
+faq: [{"q": "¿Puedo empezar gratis?", "a": "Las cuatro tienen alguna forma de empezar sin pagar o con pruebas, con límites de ejecuciones o de funciones. Sirven para probar una o dos automatizaciones, no para depender de ellas en producción."}, {"q": "¿Necesito saber programar?", "a": "Para Power Automate, Make y Zapier, no: se montan arrastrando bloques. Ayuda entender cómo se estructuran los datos (campos, listas). n8n también es visual, pero instalarlo y mantenerlo en un servidor propio sí requiere conocimientos técnicos."}]
+related: ["/automatizaciones/que-automatizar-primero/", "/automatizaciones/guardar-adjuntos-del-correo-automaticamente/"]
+---
+
+Las cuatro herramientas hacen lo mismo en esencia: «cuando pase esto, haz aquello». La diferencia está en con qué se llevan mejor, dónde guardan tus datos y cómo te cobran.
+
+## Resumen
+
+| | Power Automate | Make | n8n | Zapier |
+|---|---|---|---|---|
+| Encaja mejor con | Microsoft 365 | Herramientas variadas en la nube | Equipos con perfil técnico | Herramientas variadas en la nube |
+| Dificultad | Media | Media | Media-alta | Baja |
+| Dónde se ejecuta | Nube de Microsoft | Nube de Make | Su nube o **tu propio servidor** | Nube de Zapier |
+| Cómo cobra (en general) | Incluido en parte con Microsoft 365; funciones avanzadas por usuario | Por operaciones | Por ejecuciones (nube) o gratis autoalojado | Por tareas |
+| Idioma de la interfaz | Español | Inglés y otros | Inglés | Inglés |
+
+<Pendiente>Comprobar los planes y precios actuales de cada herramienta antes de publicar y añadir una fila con el precio de entrada y la fecha de consulta.</Pendiente>
+
+## Power Automate
+
+Si la oficina usa Outlook, OneDrive, SharePoint, Excel y Teams, es el camino natural. Muchos flujos básicos con estas aplicaciones se pueden montar con la licencia de Microsoft 365 que ya tenéis, y la interfaz está en español.
+
+**Bien para:** guardar adjuntos del correo en SharePoint, aprobaciones (un gasto, unas vacaciones), avisos en Teams, pasar respuestas de Microsoft Forms a Excel.
+
+**Menos bien para:** conectar con aplicaciones que no son de Microsoft, donde muchos conectores son «premium» y requieren licencia adicional.
+
+Un ejemplo completo, paso a paso: [guardar automáticamente los adjuntos de facturas del correo](/automatizaciones/guardar-adjuntos-del-correo-automaticamente/).
+
+## Make
+
+Muy visual: ves el flujo como un diagrama y puedes seguir qué datos pasan por cada paso. Tiene conectores para cientos de aplicaciones y es más flexible que Zapier para flujos con condiciones y bucles.
+
+**Bien para:** tiendas online, CRM, formularios, hojas de Google, flujos con varias ramas.
+
+**A vigilar:** cobra por operaciones (cada paso de cada ejecución cuenta). Un flujo mal diseñado que se ejecuta cada minuto puede consumir el plan en pocos días.
+
+## n8n
+
+Su gran diferencia es que puedes **instalarlo en tu propio servidor**. Los datos no pasan por la nube de un tercero y no pagas por ejecución. También tiene versión en la nube.
+
+**Bien para:** empresas que no quieren que ciertos datos salgan de su infraestructura, flujos con mucho volumen, integraciones con IA.
+
+**A vigilar:** si lo instalas tú, eres tú quien lo actualiza, hace copias de seguridad y lo arregla si se cae. Un n8n que nadie mantiene acaba siendo un problema de seguridad.
+
+<Pendiente>Si has trabajado con n8n en algún proyecto, añade aquí una frase sobre qué tal fue en la práctica (mantenimiento, actualizaciones, por qué se mantuvo o se dejó).</Pendiente>
+
+## Zapier
+
+El más sencillo para empezar y el que más aplicaciones conecta. Para flujos lineales (cuando pase A, haz B y C) es difícil hacerlo más rápido.
+
+**Bien para:** primeras automatizaciones entre aplicaciones en la nube, sin perfil técnico.
+
+**A vigilar:** cobra por tareas y el precio sube rápido con el volumen. La interfaz está en inglés.
+
+## Cómo decidir en dos preguntas
+
+1. **¿Tu oficina está en Microsoft 365?** → Power Automate para todo lo que ocurra dentro de Microsoft.
+2. **¿Tienes a alguien técnico que mantenga un servidor?** → Si sí y hay volumen o datos delicados, n8n. Si no, Make (más flexible) o Zapier (más sencillo).
+
+Y antes de elegir herramienta, elige bien [qué vas a automatizar](/automatizaciones/que-automatizar-primero/).

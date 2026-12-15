@@ -4,7 +4,7 @@ import { Icon } from "@/components/ui/Icon";
  * Formulario GET a /buscar/: funciona sin JavaScript y no añade peso al bundle.
  */
 export function SearchBox({
-  placeholder = "¿Qué necesitas calcular o consultar?",
+  placeholder = "¿Qué quieres digitalizar o automatizar?",
   size = "md",
   defaultValue,
   autoFocus,

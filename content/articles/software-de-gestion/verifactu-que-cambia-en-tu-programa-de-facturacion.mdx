@@ -1,0 +1,81 @@
+---
+title: "Verifactu: qué cambia en tu programa y la fecha de 2028"
+description: "Qué hace por dentro un programa adaptado a Verifactu, la nueva fecha del 6 de octubre de 2028 (Real Decreto-ley 43/2026) y qué revisar ya."
+slug: "verifactu-que-cambia-en-tu-programa-de-facturacion"
+published: "2026-11-18"
+updated: "2026-12-15"
+reviewedAt: null
+author: "redaccion"
+reviewer: null
+draft: false
+featured: true
+tool: null
+keywords: ["verifactu", "verifactu 2028", "real decreto-ley 43/2026", "programa de facturación verifactu", "registro de facturación", "factura electrónica"]
+sources: [{"title": "Agencia Tributaria: sistemas informáticos de facturación y VERI*FACTU", "url": "https://sede.agenciatributaria.gob.es/"}, "boe-reglamento-facturacion", "boe-lgt"]
+quickAnswer: null
+steps: []
+commonMistakes: []
+faq: [{"q": "¿Verifactu me obliga a enviar mis facturas a Hacienda?", "a": "Solo si eliges la modalidad VERI*FACTU, en la que el programa remite automáticamente cada registro a la Agencia Tributaria. En la otra modalidad, el programa conserva los registros firmados y los entrega si Hacienda los pide."}, {"q": "Facturo con Word o Excel, ¿me afecta?", "a": "Si facturas con un sistema informático, cuando la obligación sea aplicable tendrá que cumplir el reglamento. Un documento de Word o una hoja de cálculo no generan registros encadenados, así que en la práctica lo prudente es pasar a un programa adaptado antes de la fecha."}, {"q": "¿Y si mi programa es un desarrollo a medida o un ERP antiguo?", "a": "Es el caso que más trabajo da. Quien lo mantenga debe adaptarlo y emitir la declaración responsable. Si el proveedor ya no existe o no tiene previsto adaptarlo, el aplazamiento es el margen para migrar con calma."}]
+related: ["/software-de-gestion/elegir-programa-facturacion/", "/software-de-gestion/migrar-programa-facturacion/"]
+---
+
+Verifactu se ha aplazado tantas veces que mucha gente ha dejado de prestarle atención. Es comprensible, pero es un error: el aplazamiento cambia la fecha, no lo que tu programa tendrá que hacer. Este artículo explica **qué cambia por dentro del software**, que es la parte que menos se cuenta, y cuál es el calendario a día de hoy.
+
+## La fecha actual: 6 de octubre de 2028
+
+El **Real Decreto-ley 43/2026**, publicado en el BOE el 25 de noviembre de 2026, trasladó las obligaciones de Verifactu al **6 de octubre de 2028** tanto para sociedades como para autónomos. Sustituye a las fechas de 2027 que había fijado el Real Decreto-ley 15/2025.
+
+| Quién | Fecha anterior | Fecha actual |
+|---|---|---|
+| Contribuyentes del Impuesto sobre Sociedades | 1 de enero de 2027 | 6 de octubre de 2028 |
+| Autónomos y resto de obligados | 1 de julio de 2027 | 6 de octubre de 2028 |
+
+Al ser un real decreto-ley, el Congreso tiene que convalidarlo. Mientras eso ocurre, la fecha en vigor es la de 2028. Si cambia algo, actualizaré este artículo.
+
+La nueva fecha coincide con la de la **factura electrónica obligatoria entre empresas** para quienes facturan hasta 8 millones de euros. No es casualidad: la idea es que los programas hagan las dos adaptaciones a la vez.
+
+## Qué hace un programa adaptado a Verifactu
+
+Desde fuera, una factura de un programa adaptado se parece mucho a una de ahora. Por dentro cambian cuatro cosas.
+
+**1. Cada factura genera un registro de facturación.** Además del PDF, el programa crea un registro con los datos esenciales de la factura (emisor, destinatario, fecha, importes, tipo de factura).
+
+**2. Los registros están encadenados.** Cada registro incluye una huella (un *hash*) del registro anterior. Si alguien modifica o borra una factura antigua, la cadena se rompe y se nota. Por eso, con un programa adaptado, **no se puede "editar" una factura emitida**: se anula con un registro de anulación o se corrige con una rectificativa.
+
+**3. La factura lleva un código QR.** El cliente puede escanearlo y comprobar en la Agencia Tributaria que la factura existe.
+
+**4. El programa lleva un registro de eventos.** Arranques, paradas, exportaciones, errores… Queda constancia de lo que se ha hecho con el sistema.
+
+Y hay dos modalidades:
+
+| | Modalidad VERI\*FACTU | Modalidad sin envío |
+|---|---|---|
+| Qué hace | Envía cada registro a Hacienda en el momento | Guarda los registros firmados electrónicamente |
+| Firma electrónica de cada registro | No hace falta | Obligatoria |
+| Si Hacienda los pide | Ya los tiene | Hay que entregarlos |
+| Para quién suele tener sentido | Negocios pequeños que quieren olvidarse | Empresas con volumen o con sistemas propios |
+
+<Nota>En negocios pequeños, la modalidad VERI\*FACTU suele ser la más cómoda: el programa hace el envío solo y no hay que gestionar certificados para firmar cada registro.</Nota>
+
+## Lo que notarás en el día a día
+
+Lo que más cambia para quien factura no es técnico, sino de costumbres:
+
+- **Se acabó retocar facturas ya emitidas.** Si una factura tiene un error, la vía es una rectificativa. Es lo que ya decía el reglamento de facturación, pero muchos programas lo permitían.
+- **La numeración tiene que ser limpia.** Series correlativas, sin huecos ni duplicados.
+- **Necesitas conexión** si usas la modalidad VERI\*FACTU. Los programas buenos guardan el registro y lo reintentan si falla la conexión, pero conviene preguntarlo.
+- **Los borradores siguen existiendo.** Puedes preparar una factura y no emitirla; lo que no puedes es cambiarla una vez emitida.
+
+## Qué revisar ya, aunque falten casi dos años
+
+1. **Pregunta a tu proveedor si el programa está adaptado** y pide la declaración responsable. La mayoría de programas en la nube ya la tienen publicada.
+2. **Si usas un programa de escritorio antiguo**, pregunta si la actualización estará incluida o si tendrás que pagar una versión nueva.
+3. **Si facturas con Word o Excel**, usa este margen para probar un programa unos meses en paralelo. Cambiar con prisas en septiembre de 2028 es la peor opción.
+4. **Si tienes un desarrollo a medida o una tienda online que genera facturas**, habla ya con quien lo mantiene: es lo que más tarda en adaptarse.
+5. **Ordena tus series de numeración**: una serie por tipo de factura (ordinarias, rectificativas, simplificadas) y sin huecos.
+
+Para elegir o cambiar de programa tienes dos guías relacionadas: [cómo elegir un programa de facturación](/software-de-gestion/elegir-programa-facturacion/) y [cómo migrar de programa sin perder datos](/software-de-gestion/migrar-programa-facturacion/).
+
+## Lo que no cambia
+
+Verifactu no modifica qué datos debe llevar una factura, ni los tipos de IVA, ni cuándo hay que emitirla. Tampoco obliga a enviar la factura al cliente en formato electrónico: eso es la otra obligación, la de factura electrónica entre empresas, que tiene su propio calendario.

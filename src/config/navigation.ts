@@ -1,30 +1,20 @@
 export const mainNav = [
-  { label: "Calculadoras", href: "/herramientas/" },
-  { label: "IVA", href: "/iva/" },
-  { label: "IRPF", href: "/irpf/" },
-  { label: "Modelos", href: "/modelos-hacienda/" },
-  { label: "Gastos", href: "/gastos-deducibles/" },
-  { label: "Calendario", href: "/calendario-fiscal/" },
+  { label: "IA", href: "/inteligencia-artificial/" },
+  { label: "Automatizaciones", href: "/automatizaciones/" },
+  { label: "Kit Digital", href: "/kit-digital/" },
+  { label: "Software", href: "/software-de-gestion/" },
+  { label: "Oficina digital", href: "/oficina-digital/" },
+  { label: "Casos", href: "/guias/" },
 ];
 
 export const footerNav = {
   temas: [
-    { label: "Autónomos", href: "/autonomos/" },
-    { label: "IVA", href: "/iva/" },
-    { label: "IRPF", href: "/irpf/" },
-    { label: "Modelos de Hacienda", href: "/modelos-hacienda/" },
-    { label: "Facturación", href: "/facturacion/" },
-    { label: "Gastos deducibles", href: "/gastos-deducibles/" },
-    { label: "Contabilidad", href: "/contabilidad/" },
-    { label: "Guías", href: "/guias/" },
-  ],
-  herramientas: [
-    { label: "Calculadora de IVA", href: "/herramientas/calculadora-iva/" },
-    { label: "Factura con IRPF", href: "/herramientas/calculadora-irpf-factura/" },
-    { label: "Cuota de autónomos", href: "/herramientas/calculadora-cuota-autonomos/" },
-    { label: "IVA trimestral", href: "/herramientas/calculadora-iva-trimestral/" },
-    { label: "Gastos deducibles", href: "/herramientas/comprobador-gastos-deducibles/" },
-    { label: "Calendario fiscal", href: "/calendario-fiscal/" },
+    { label: "IA en el negocio", href: "/inteligencia-artificial/" },
+    { label: "Automatizaciones", href: "/automatizaciones/" },
+    { label: "Kit Digital", href: "/kit-digital/" },
+    { label: "Software de gestión", href: "/software-de-gestion/" },
+    { label: "Oficina digital", href: "/oficina-digital/" },
+    { label: "Casos prácticos", href: "/guias/" },
   ],
   confianza: [
     { label: "Sobre nosotros", href: "/sobre-nosotros/" },

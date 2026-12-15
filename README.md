@@ -1,10 +1,10 @@
-# FiscalAutónomo
+# Agency IA
 
-Portal de contenidos, herramientas y calculadoras de fiscalidad para autónomos, freelancers y microempresas en España.
+Guías prácticas de inteligencia artificial, automatizaciones, Kit Digital, software de gestión y oficina digital para autónomos y pymes.
 
 Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · MDX · desplegable en Vercel.
 
-> **Estado:** primera versión funcional. Todos los parámetros fiscales están vacíos y todos los artículos son borradores (`draft: true`, `noindex`). Antes de publicar hay que completar los datos marcados como pendientes: ejecuta `npm run check:pending` para ver la lista.
+> **Estado:** los artículos nuevos están en borrador (`draft: true`) con huecos `<Pendiente>` para la experiencia propia del autor. Ejecuta `npm run check:pending` para ver la lista y consulta `PLAN-EDITORIAL.md`.
 
 ---
 

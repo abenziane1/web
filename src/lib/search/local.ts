@@ -4,11 +4,8 @@ import type { SearchItem, SearchProvider, SearchResult } from "./types";
 const STOP = new Set(["de", "la", "el", "en", "y", "a", "los", "las", "un", "una", "que", "como", "para", "por", "con", "del", "al", "mi", "me", "se", "es", "lo", "soy", "siendo"]);
 
 const typeBoost: Record<SearchItem["type"], number> = {
-  herramienta: 1.3,
-  modelo: 1.2,
   categoria: 1.1,
   articulo: 1,
-  gasto: 0.9,
 };
 
 export function tokenize(q: string): string[] {
