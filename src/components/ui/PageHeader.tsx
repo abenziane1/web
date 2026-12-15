@@ -12,11 +12,11 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <header className="border-b border-line bg-surface">
-      <div className="container-page py-8 sm:py-12">
+    <header className="border-b border-line">
+      <div className="container-page py-10 sm:py-14">
         <Breadcrumbs items={crumbs} />
-        <h1 className="mt-4 max-w-3xl text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">{title}</h1>
-        {intro && <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>}
+        <h1 className="display mt-5 max-w-[22ch] text-[2.25rem] leading-[1.05] text-ink sm:text-5xl">{title}</h1>
+        {intro && <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-muted sm:text-xl">{intro}</p>}
         {children}
       </div>
     </header>

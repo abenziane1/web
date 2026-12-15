@@ -10,7 +10,7 @@ export const siteConfig = {
   logoMark: "IA",
   /** Ruta a un logo en /public (opcional). Si es null se usa el logotipo tipográfico. */
   logoSrc: null as string | null,
-  tagline: "IA y digitalización práctica para pymes y autónomos",
+  tagline: "Manual práctico de IA y digitalización para pymes",
   description:
     "Guías prácticas, escritas desde el trabajo de campo, para usar la inteligencia artificial, automatizar tareas y elegir bien el software de un pequeño negocio.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
@@ -31,12 +31,12 @@ export const siteConfig = {
    * así que cambiarlos aquí recolorea toda la web.
    */
   colors: {
-    ink: "#15315B", // color de marca principal (texto destacado, botones)
-    inkSoft: "#2B4C7E",
-    accent: "#0E7A5F", // resultados, confirmaciones
-    pending: "#A35A00", // SOLO para marcar datos pendientes de verificación
-    surface: "#F4F6F9",
-    line: "#D9E0E8",
+    ink: "#14171C", // texto y titulares
+    inkSoft: "#0B5CAD", // azul de manual: números de paso, enlaces, marca
+    accent: "#0B5CAD",
+    pending: "#A35A00", // SOLO para marcar huecos pendientes del autor
+    surface: "#F3F5F8", // fondo de fichas y tablas
+    line: "#D7DCE3",
   },
   /**
    * Si es false, los contenidos marcados como draft (con datos pendientes de

@@ -30,6 +30,10 @@ export interface ArticleFrontmatter {
   commonMistakes: string[];
   faq: FaqItem[];
   related: string[];
+  /** Nivel orientativo para la ficha: Básico, Intermedio o Avanzado */
+  level: string | null;
+  /** Herramientas o requisitos que aparecen en la ficha */
+  tools: string[];
 }
 
 export interface Article extends ArticleFrontmatter {

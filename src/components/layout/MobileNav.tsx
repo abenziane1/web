@@ -31,11 +31,11 @@ export function MobileNav() {
         <span className="sr-only">{open ? "Cerrar menú" : "Abrir menú"}</span>
       </button>
       {open && (
-        <nav id="menu-movil" aria-label="Menú móvil" className="absolute inset-x-0 top-16 border-b border-line bg-white shadow-sm">
+        <nav id="menu-movil" aria-label="Menú móvil" className="absolute inset-x-0 top-[4.25rem] border-b border-line bg-white shadow-[0_8px_16px_-8px_rgba(20,23,28,0.15)]">
           <ul className="container-page py-2">
             {mainNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="block rounded-md px-2 py-3 text-base font-medium text-text hover:bg-surface">
+                <Link href={item.href} className="block flex items-center justify-between border-b border-line px-1 py-3.5 text-base font-semibold text-ink last:border-0">
                   {item.label}
                 </Link>
               </li>

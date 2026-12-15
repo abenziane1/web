@@ -2,128 +2,146 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { categories } from "@/config/categories";
-import { getAllArticles, getArticlesByCategory, getFeaturedArticles } from "@/lib/content/articles";
+import { getAllArticles, getArticlesByCategory } from "@/lib/content/articles";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { SearchBox } from "@/components/search/SearchBox";
-import { ArticleCard } from "@/components/article/ArticleCard";
-import { CategoryCard } from "@/components/ui/CategoryCard";
 import { personMap } from "@data/authors";
 import { formatDate } from "@/lib/format";
+import { Icon } from "@/components/ui/Icon";
 
 export const metadata: Metadata = {
   ...buildMetadata({ title: `${siteConfig.name}: ${siteConfig.tagline}`, description: siteConfig.description, path: "/" }),
   title: { absolute: `${siteConfig.name}: ${siteConfig.tagline}` },
 };
 
-function SectionTitle({ id, children, action }: { id: string; children: React.ReactNode; action?: { label: string; href: string } }) {
-  return (
-    <div className="flex items-end justify-between gap-4">
-      <h2 id={id} className="text-2xl font-bold tracking-tight text-ink sm:text-[1.75rem]">
-        {children}
-      </h2>
-      {action && (
-        <Link href={action.href} className="shrink-0 text-sm font-medium text-ink-soft underline underline-offset-4">
-          {action.label}
-        </Link>
-      )}
-    </div>
-  );
-}
+const checks = [
+  { q: "¿Cuántas veces se repite?", a: "Si es cada día, se puede automatizar. Si es una vez al año, probablemente no compensa." },
+  { q: "¿Qué pasa si falla?", a: "Cuanto más cuesta un error, más revisión humana necesita el proceso." },
+  { q: "¿Quién lo mantendrá?", a: "Una herramienta que nadie sabe tocar en la oficina acaba abandonada." },
+];
 
 export default function HomePage() {
-  const featured = getFeaturedArticles(6);
-  const latest = getAllArticles().slice(0, 6);
+  const latest = getAllArticles().slice(0, 5);
   const author = personMap["redaccion"];
 
   return (
     <>
-      {/* HERO */}
-      <section className="border-b border-line bg-surface">
-        <div className="container-page grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+      {/* PORTADA DEL MANUAL */}
+      <section className="border-b border-line">
+        <div className="container-page grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
           <div>
-            <h1 className="max-w-xl text-[2.25rem] font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-5xl">
-              IA y digitalización para negocios pequeños, sin humo
+            <h1 className="display max-w-[16ch] text-[2.5rem] leading-[1.02] text-ink sm:text-[3.5rem] lg:text-[4rem]">
+              Manual práctico de IA y digitalización para pymes
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-              Lo que funciona (y lo que no) al llevar la inteligencia artificial, las automatizaciones y el software de
-              gestión a autónomos y pymes. Contado desde el trabajo diario con clientes reales.
+            <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-muted sm:text-xl">
+              Qué funciona y qué no al llevar la inteligencia artificial, las automatizaciones y el software de gestión
+              a una oficina pequeña. Escrito por un técnico que lo implanta cada semana.
             </p>
-            <div className="mt-8 max-w-xl">
+            <div className="mt-9 max-w-xl">
               <SearchBox size="lg" />
             </div>
           </div>
 
-          <figure className="rounded-xl border border-line bg-white p-6 shadow-[0_1px_0_rgba(21,49,91,0.06)]">
-            <figcaption className="text-sm font-semibold text-muted">Antes de digitalizar algo, tres preguntas</figcaption>
-            <ol className="mt-4 space-y-4 text-[15px] leading-relaxed text-text">
-              <li>
-                <span className="font-semibold text-ink">1. ¿Cuántas veces se repite?</span> Si es cada día, se puede
-                automatizar. Si es una vez al año, probablemente no compensa.
-              </li>
-              <li>
-                <span className="font-semibold text-ink">2. ¿Qué pasa si falla?</span> Cuanto más cuesta un error, más
-                revisión humana necesita el proceso.
-              </li>
-              <li>
-                <span className="font-semibold text-ink">3. ¿Quién lo mantendrá?</span> Una herramienta que nadie sabe
-                tocar en la oficina acaba abandonada.
-              </li>
-            </ol>
-          </figure>
-        </div>
-      </section>
-
-      {/* TEMAS */}
-      <section aria-labelledby="temas" className="container-page mt-16">
-        <SectionTitle id="temas">Temas</SectionTitle>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((c) => (
-            <CategoryCard key={c.slug} category={c} count={getArticlesByCategory(c.slug).length} />
-          ))}
-        </div>
-      </section>
-
-      {featured.length > 0 && (
-        <section aria-labelledby="destacados" className="container-page mt-20">
-          <SectionTitle id="destacados">Para empezar</SectionTitle>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((a) => (
-              <ArticleCard key={a.href} article={a} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* QUIÉN ESCRIBE */}
-      {author && (
-        <section aria-labelledby="quien" className="container-page mt-20">
-          <div className="grid gap-6 rounded-xl border border-line bg-surface p-6 sm:p-8 lg:grid-cols-[1fr_2fr]">
-            <h2 id="quien" className="text-2xl font-bold tracking-tight text-ink">
-              Quién escribe
+          <aside aria-labelledby="antes-de-empezar" className="self-start rounded-md border border-line bg-surface">
+            <h2 id="antes-de-empezar" className="border-b border-line px-6 py-3.5 text-[1.05rem] font-bold text-ink">
+              Antes de digitalizar algo
             </h2>
-            <div className="text-[16px] leading-relaxed text-text">
+            <ol className="divide-y divide-line">
+              {checks.map((c, i) => (
+                <li key={c.q} className="grid grid-cols-[2rem_1fr] gap-3 px-6 py-4">
+                  <span className="mt-0.5 grid h-7 w-7 place-items-center rounded-full border-[1.5px] border-spot font-[family-name:var(--font-archivo)] text-sm font-bold text-spot tabular">
+                    {i + 1}
+                  </span>
+                  <p className="text-[0.98rem] leading-relaxed text-text">
+                    <strong className="font-semibold text-ink">{c.q}</strong> {c.a}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        </div>
+      </section>
+
+      {/* ÍNDICE */}
+      <section aria-labelledby="indice" className="container-page py-16 sm:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-4">
+          <h2 id="indice" className="display text-3xl text-ink sm:text-[2.5rem]">
+            Índice
+          </h2>
+          <p className="text-sm text-muted">
+            {getAllArticles().length} guías publicadas · actualizado el {latest[0] ? formatDate(latest[0].updated) : "—"}
+          </p>
+        </div>
+
+        <div className="grid gap-x-14 md:grid-cols-2">
+          {categories.map((c) => {
+            const items = getArticlesByCategory(c.slug);
+            return (
+              <section key={c.slug} aria-labelledby={`cap-${c.slug}`} className="border-b border-line py-8">
+                <h3 id={`cap-${c.slug}`} className="text-[1.35rem] font-bold leading-tight">
+                  <Link href={`/${c.slug}/`} className="text-ink decoration-spot hover:underline">
+                    {c.name}
+                  </Link>
+                </h3>
+                <p className="mt-1.5 max-w-[48ch] text-[0.98rem] leading-relaxed text-muted">{c.intro}</p>
+                {items.length > 0 ? (
+                  <ul className="mt-4 space-y-1">
+                    {items.slice(0, 5).map((a) => (
+                      <li key={a.href}>
+                        <Link href={a.href} className="group flex items-baseline justify-between gap-3 py-1 text-[1rem] text-text">
+                          <span className="group-hover:text-spot group-hover:underline">{a.title}</span>
+                          <span aria-hidden="true" className="leader hidden sm:block" />
+                          <span className="shrink-0 text-sm text-muted tabular">{a.readingMinutes} min</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-4 text-[0.95rem] text-muted">Primeras guías en preparación.</p>
+                )}
+              </section>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* AUTOR */}
+      {author && (
+        <section aria-labelledby="quien" className="border-y border-line bg-surface">
+          <div className="container-page grid gap-6 py-14 lg:grid-cols-[1fr_2fr] lg:gap-16">
+            <h2 id="quien" className="display text-2xl text-ink sm:text-3xl">
+              Quién escribe este manual
+            </h2>
+            <div className="max-w-[62ch] text-[1.05rem] leading-relaxed text-text">
               <p>
-                <span className="font-semibold text-ink">{author.name}</span>. {author.bio}
+                <strong className="font-semibold text-ink">{author.name}.</strong> {author.bio}
               </p>
-              <Link href="/sobre-nosotros/" className="mt-3 inline-block text-sm font-medium text-ink-soft underline underline-offset-4">
-                Más sobre mí y cómo trabajo
+              <Link href="/sobre-nosotros/" className="mt-4 inline-flex items-center gap-1.5 font-semibold text-spot hover:underline">
+                Cómo trabajo y cómo se escriben las guías
+                <Icon name="arrow" className="h-4 w-4" />
               </Link>
             </div>
           </div>
         </section>
       )}
 
+      {/* NOVEDADES */}
       {latest.length > 0 && (
-        <section aria-labelledby="ultimos" className="container-page mt-20">
-          <SectionTitle id="ultimos">Últimos artículos</SectionTitle>
-          <ul className="mt-6 divide-y divide-line border-y border-line">
+        <section aria-labelledby="novedades" className="container-page py-16 sm:py-20">
+          <h2 id="novedades" className="display text-2xl text-ink sm:text-3xl">
+            Últimas revisiones
+          </h2>
+          <ul className="mt-6 border-t border-line">
             {latest.map((a) => (
-              <li key={a.href}>
-                <Link href={a.href} className="flex flex-col gap-1 py-4 hover:text-ink sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                  <span className="font-medium text-text">{a.title}</span>
-                  <span className="shrink-0 text-sm text-muted">
-                    <time dateTime={a.updated}>{formatDate(a.updated)}</time>
+              <li key={a.href} className="border-b border-line">
+                <Link href={a.href} className="group grid gap-1 py-5 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-8">
+                  <span>
+                    <span className="block text-lg font-semibold text-ink group-hover:text-spot group-hover:underline">{a.title}</span>
+                    <span className="mt-1 block max-w-[70ch] text-[0.98rem] text-muted">{a.description}</span>
                   </span>
+                  <time dateTime={a.updated} className="text-sm text-muted tabular">
+                    {formatDate(a.updated)}
+                  </time>
                 </Link>
               </li>
             ))}

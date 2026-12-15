@@ -7,7 +7,7 @@ export function SectionText({ sectionKey, className = "" }: { sectionKey: string
   if (!body) return null;
   return (
     <section className={`max-w-3xl ${className}`}>
-      <div className="prose prose-slate max-w-none prose-headings:text-ink prose-a:text-ink-soft">
+      <div className="prose prose-slate max-w-none prose-headings:text-ink prose-a:text-spot">
         <Mdx source={body} />
       </div>
     </section>

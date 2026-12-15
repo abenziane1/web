@@ -12,14 +12,14 @@ export function OfficialSources({ sources, id = "fuentes" }: { sources: SourceIn
   const list = resolveSources(sources);
   if (!list.length) return null;
   return (
-    <section aria-labelledby={id} className="mt-12">
-      <h2 id={id} className="text-xl font-semibold text-ink">
+    <section aria-labelledby={id} className="mt-14">
+      <h2 id={id} className="text-[1.6rem] font-bold text-ink">
         Fuentes
       </h2>
       <ul className="mt-4 space-y-2">
         {list.map((s) => (
           <li key={s.url}>
-            <a href={s.url} rel="noopener" target="_blank" className="inline-flex items-start gap-2 text-ink-soft underline decoration-line underline-offset-4 hover:decoration-ink-soft">
+            <a href={s.url} rel="noopener" target="_blank" className="inline-flex items-start gap-2 text-spot underline decoration-spot/40 underline-offset-4 hover:decoration-ink-soft">
               <Icon name="external" className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
                 {s.title}

@@ -23,7 +23,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                   </span>
                 ) : (
                   <>
-                    <Link href={c.href} className="hover:text-ink hover:underline">
+                    <Link href={c.href} className="hover:text-spot hover:underline">
                       {c.name}
                     </Link>
                     <span aria-hidden="true" className="text-line">/</span>
