@@ -4,15 +4,15 @@
  * tiene la marca escrita a mano: todos leen de este archivo.
  */
 export const siteConfig = {
-  name: "FiscalAutónomo",
-  shortName: "FiscalAutónomo",
+  name: "Agency IA",
+  shortName: "Agency IA",
   /** Letras que se muestran en el logotipo tipográfico si no hay logo SVG */
-  logoMark: "FA",
+  logoMark: "IA",
   /** Ruta a un logo en /public (opcional). Si es null se usa el logotipo tipográfico. */
   logoSrc: null as string | null,
-  tagline: "Fiscalidad para autónomos, explicada fácil",
+  tagline: "IA y digitalización práctica para pymes y autónomos",
   description:
-    "Calcula tus impuestos, consulta tus obligaciones fiscales y resuelve tus dudas como autónomo en España.",
+    "Guías prácticas, escritas desde el trabajo de campo, para usar la inteligencia artificial, automatizar tareas y elegir bien el software de un pequeño negocio.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   locale: "es_ES",
   language: "es",
@@ -49,8 +49,6 @@ export const siteConfig = {
    * para revisarlos (o usa NEXT_PUBLIC_SHOW_DRAFTS=true).
    */
   publishDrafts: process.env.NEXT_PUBLIC_SHOW_DRAFTS === "true",
-  /** Año fiscal por defecto que usan calculadoras y calendario */
-  defaultTaxYear: 2026,
 } as const;
 
 export type SiteConfig = typeof siteConfig;

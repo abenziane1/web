@@ -1,0 +1,74 @@
+---
+title: "Cambiar de programa de facturación sin perder datos"
+description: "Qué exportar, cuándo cambiar, qué hacer con la numeración y los pendientes de cobro, y cómo comprobar que la migración ha salido bien."
+slug: "migrar-programa-facturacion"
+published: "2026-12-15"
+updated: "2026-12-15"
+reviewedAt: null
+author: "redaccion"
+reviewer: null
+draft: true
+featured: false
+tool: null
+keywords: ["cambiar programa de facturación", "migrar erp", "migración datos facturación", "exportar clientes programa gestión", "cambio de software de gestión"]
+sources: ["boe-reglamento-facturacion"]
+quickAnswer: "Cambia a principio de año o de trimestre, exporta clientes, proveedores, artículos y facturas pendientes de cobro, empieza una serie de numeración nueva en el programa nuevo y mantén el antiguo en modo consulta durante el tiempo que debas conservar tus facturas."
+steps: []
+commonMistakes: ["Cambiar a mitad de trimestre y tener que sumar datos de dos programas para las declaraciones.", "Migrar solo los clientes y olvidar las facturas pendientes de cobro.", "Dar de baja el programa antiguo sin haber exportado el histórico en un formato legible.", "Continuar la numeración a mano en el programa nuevo y repetir un número."]
+faq: [{"q": "¿Tengo que pasar todas las facturas antiguas al programa nuevo?", "a": "No es necesario. Lo habitual es pasar los datos maestros (clientes, artículos) y los documentos vivos (facturas pendientes, presupuestos abiertos), y conservar el histórico en el programa antiguo o exportado en PDF y Excel."}, {"q": "¿Cuánto tiempo tengo que conservar las facturas antiguas?", "a": "Como norma general, las facturas deben conservarse durante el plazo de prescripción de las obligaciones fiscales, y en el ámbito mercantil los libros y documentos se conservan seis años. Consulta con tu gestoría el plazo que aplica en tu caso."}]
+related: ["/software-de-gestion/elegir-programa-facturacion/", "/software-de-gestion/verifactu-que-cambia-en-tu-programa-de-facturacion/"]
+---
+
+Cambiar de programa de facturación da pereza, y con razón: es donde está el día a día del negocio. Pero con Verifactu en el horizonte muchos negocios van a tener que hacerlo, y la diferencia entre una migración tranquila y un trimestre de problemas está en el orden.
+
+<Pendiente>Introducción con tu experiencia: trabajas a diario con programas de gestión en la nube (facturación, nóminas…) y has acompañado cambios de programa. Una o dos frases sobre qué es lo que más se complica en la práctica.</Pendiente>
+
+## Cuándo hacer el cambio
+
+**El mejor momento es el 1 de enero.** El segundo mejor, el primer día de un trimestre. Así cada declaración sale de un solo programa y no hay que sumar datos de dos sitios.
+
+Prepáralo con un mes de antelación y, si puedes, usa el programa nuevo en paralelo unas semanas con facturas de prueba.
+
+## Qué exportar del programa antiguo
+
+| Datos | ¿Pasar al nuevo? | Formato habitual |
+|---|---|---|
+| Clientes y proveedores (con NIF, dirección, forma de pago, IBAN) | Sí | Excel o CSV |
+| Artículos o servicios, con precios y tipo de IVA | Sí | Excel o CSV |
+| Facturas pendientes de cobro y de pago | Sí, o una lista para gestionarlas aparte | Excel + PDF |
+| Presupuestos y pedidos abiertos | Sí, si siguen vivos | PDF o reintroducir |
+| Histórico de facturas | No hace falta | PDF de cada factura + listado en Excel |
+| Libros registro de IVA del año | Conservar | Excel o PDF |
+| Plantillas de factura (diseño, logo, textos legales) | Rehacer en el nuevo | — |
+
+Antes de importar en el programa nuevo, **limpia la lista de clientes**: duplicados, clientes que ya no existen, NIF incompletos. Es el momento más fácil para hacerlo.
+
+## La numeración de las facturas
+
+Lo que no puede pasar es que haya **dos facturas con el mismo número en la misma serie** ni huecos sin explicación. Dos formas seguras:
+
+1. **Serie nueva**: por ejemplo, si facturabas con `2026-xxx`, en el programa nuevo empiezas `2027-001`. Es lo más limpio si cambias a principio de año.
+2. **Continuar la serie**: el programa nuevo empieza en el número siguiente al último emitido. Comprueba bien cuál fue el último antes de emitir la primera.
+
+Y una regla: **el día del cambio, el programa antiguo ya no emite ninguna factura más.**
+
+## Comprobaciones después del cambio
+
+- [ ] Emitir una factura de prueba de cada tipo que uses (con IVA, sin IVA, con retención, rectificativa) y revisarla.
+- [ ] Comprobar que los datos fiscales de tu empresa y los textos legales están bien en la plantilla.
+- [ ] Comparar el total de pendientes de cobro del programa antiguo con el nuevo.
+- [ ] Comprobar que el programa nuevo está adaptado a Verifactu.
+- [ ] Enviar a la gestoría un listado del primer mes para que confirme que le sirve.
+- [ ] Guardar el acceso al programa antiguo (o la exportación completa) en un sitio seguro.
+
+<Pendiente>Añadir un caso real anonimizado, por ejemplo la unificación de varios diseños de factura en una plantilla única o la adaptación de una factura a versión internacional, contando qué había que tener en cuenta.</Pendiente>
+
+## Si el programa antiguo no deja exportar
+
+Pasa más de lo que debería. Opciones, de mejor a peor:
+
+1. Pedir la exportación al proveedor: tus datos son tuyos y tienes derecho a llevártelos.
+2. Exportar los listados que sí permita (informes en Excel, PDF) y reconstruir.
+3. Introducir a mano solo lo vivo (clientes activos y pendientes) y conservar el resto en PDF.
+
+Para la próxima vez: una de las preguntas al [elegir programa](/software-de-gestion/elegir-programa-facturacion/) debe ser cómo te llevas los datos si un día te vas.

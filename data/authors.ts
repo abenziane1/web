@@ -18,7 +18,7 @@ export const people: Person[] = [
     name: "Amin Benziane",
     role: "Autor y editor",
     credentials: null,
-    bio: "Agente digitalizador del programa Kit Digital desde Berga (Barcelona). Trabaja a diario con autónomos y pequeñas empresas en su digitalización y escribe estas guías a partir de la normativa y de las fuentes oficiales de la Agencia Tributaria, la Seguridad Social y el BOE.",
+    bio: "Técnico informático y agente digitalizador del Kit Digital en Berga (Barcelona). Trabaja cada semana con autónomos y pymes en su paso al software de gestión en la nube, Microsoft 365, la facturación electrónica y las primeras automatizaciones con IA. Aquí cuenta lo que funciona y lo que no.",
     url: "/sobre-nosotros/",
     placeholder: false,
   },

@@ -1,0 +1,70 @@
+---
+title: "Copias de seguridad en una pyme: la regla 3-2-1"
+description: "Qué copiar, dónde y cada cuánto en una oficina pequeña, incluidos Microsoft 365 y el programa de gestión, y cómo comprobar que la copia sirve."
+slug: "copias-de-seguridad-pyme"
+published: "2026-12-15"
+updated: "2026-12-15"
+reviewedAt: null
+author: "redaccion"
+reviewer: null
+draft: true
+featured: false
+tool: null
+keywords: ["copias de seguridad pyme", "regla 3-2-1", "backup microsoft 365", "copia de seguridad empresa pequeña", "ransomware pyme"]
+sources: [{"title": "INCIBE: copias de seguridad, una guía de aproximación para el empresario", "url": "https://www.incibe.es/empresas"}]
+quickAnswer: "Ten tres copias de tus datos, en dos soportes distintos y una de ellas fuera de la oficina y desconectada de tu red. Y, sobre todo, prueba a restaurar algo cada pocos meses: una copia que nunca se ha probado no sabes si funciona."
+steps: []
+commonMistakes: ["Pensar que tener los archivos en OneDrive o Google Drive ya es una copia de seguridad.", "Tener el disco de copias siempre conectado al servidor: si entra un ransomware, cifra también la copia.", "No haber probado nunca a recuperar un archivo.", "Olvidar la base de datos del programa de gestión, que muchas veces no está en las carpetas que se copian."]
+faq: [{"q": "¿Microsoft 365 no hace ya copias de seguridad?", "a": "Microsoft garantiza que su servicio funcione y tiene papelera y opciones de retención, pero recuperar algo borrado hace meses, o todo lo que ha cifrado un ransomware sincronizado, puede no ser posible. Por eso se recomienda una copia independiente con un servicio específico."}, {"q": "¿Cada cuánto hay que hacer la copia?", "a": "Depende de cuánto trabajo puedes permitirte perder. Si perder un día de trabajo es asumible, una copia diaria basta. Si no, hay que hacerlas varias veces al día o de forma continua."}]
+related: ["/oficina-digital/migrar-google-workspace-a-microsoft-365/", "/software-de-gestion/migrar-programa-facturacion/"]
+---
+
+Casi todas las empresas pequeñas creen que tienen copias de seguridad. Muchas menos han comprobado alguna vez que esas copias sirven para recuperar algo. La diferencia se descubre el peor día posible.
+
+## La regla 3-2-1
+
+Es la referencia más extendida y sigue funcionando:
+
+- **3 copias** de los datos: el original y dos copias.
+- **2 soportes distintos**: por ejemplo, un disco o NAS en la oficina y un servicio en la nube.
+- **1 copia fuera** de la oficina, y a ser posible **desconectada** o inmutable (que no se pueda borrar ni modificar durante un tiempo).
+
+Lo de desconectada es lo más importante hoy: un ransomware que entra en la red cifra todo lo que puede alcanzar, incluido un disco de copias conectado permanentemente.
+
+## Qué hay que copiar en una oficina típica
+
+| Qué | Dónde suele estar | Cómo se copia |
+|---|---|---|
+| Documentos de trabajo | Servidor, NAS u OneDrive/SharePoint/Drive | Copia diaria a otro soporte + nube |
+| Correo | Microsoft 365 o Google Workspace | Servicio de copia específico para la plataforma |
+| Programa de gestión (facturación, nóminas, contabilidad) | Servidor local o nube del proveedor | Copia de la **base de datos**, no solo de las carpetas |
+| Ordenadores | Cada equipo | Lo importante debería estar en la nube o en el servidor, no en el escritorio |
+| Configuraciones (router, cortafuegos, web) | Cada dispositivo o proveedor | Exportación manual cuando se cambian |
+
+La fila del **programa de gestión** es la que más se olvida. Muchos programas de escritorio guardan los datos en una base de datos que no está en «Mis documentos». Pregunta a tu proveedor dónde está y si su copia está incluida. Si el programa está en la nube del proveedor, pregunta qué copias hace, cuánto tiempo las guarda y cómo te devolverían tus datos si cambias.
+
+## «Está en la nube, ya está a salvo»
+
+No del todo. OneDrive, SharePoint y Google Drive **sincronizan**: si un archivo se borra o se cifra en un ordenador, el cambio se sincroniza. Tienen papelera e historial de versiones, que ayudan mucho, pero con límites de tiempo y no están pensados para recuperar toda la empresa a una fecha concreta.
+
+Para Microsoft 365 y Google Workspace hay servicios de copia de terceros que guardan correo, archivos y calendarios en otro sitio. En una empresa que depende de su correo, merece la pena.
+
+<Pendiente>Añadir qué solución de copia usáis o recomendáis a clientes (sin que parezca publicidad) y un caso real anonimizado de recuperación: qué se perdió, cómo se recuperó y cuánto tardó.</Pendiente>
+
+## Prueba la restauración
+
+Pon un recordatorio cada tres meses y haz esto:
+
+1. Elige un archivo al azar de hace unas semanas y recupéralo desde la copia.
+2. Una vez al año, prueba a recuperar algo grande: un buzón entero, una carpeta completa o la base de datos del programa de gestión en un equipo de pruebas.
+3. Apunta cuánto has tardado. Ese es el tiempo que la oficina estará parada si pasa algo.
+
+## Lista rápida
+
+- [ ] Sé qué datos tiene la empresa y dónde están.
+- [ ] Hay al menos una copia fuera de la oficina.
+- [ ] Hay al menos una copia que un ransomware no puede alcanzar.
+- [ ] La base de datos del programa de gestión está incluida.
+- [ ] El correo tiene copia independiente de la plataforma.
+- [ ] He probado a restaurar algo en los últimos tres meses.
+- [ ] Alguien recibe y lee los avisos de error de las copias.

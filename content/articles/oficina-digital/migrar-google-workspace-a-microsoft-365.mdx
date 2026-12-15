@@ -1,0 +1,82 @@
+---
+title: "Migrar de Google Workspace a Microsoft 365 en una pyme"
+description: "Cómo pasar correo, calendarios, contactos y Drive a Microsoft 365 sin parar la oficina: fases, herramientas oficiales, el cambio de DNS y errores típicos."
+slug: "migrar-google-workspace-a-microsoft-365"
+published: "2026-12-15"
+updated: "2026-12-15"
+reviewedAt: null
+author: "redaccion"
+reviewer: null
+draft: true
+featured: true
+tool: null
+keywords: ["migrar google workspace a microsoft 365", "migración gmail a exchange online", "migrar google drive a onedrive", "migration manager google drive", "cambio registros mx microsoft 365"]
+sources: [{"title": "Microsoft Learn: migrar buzones de Google Workspace a Exchange Online", "url": "https://learn.microsoft.com/es-es/exchange/mailbox-migration/automated-migration-of-gsuite-mailboxes"}, {"title": "Microsoft Learn: Migration Manager para Google Drive", "url": "https://learn.microsoft.com/es-es/sharepointmigration/mm-google-overview"}]
+quickAnswer: null
+steps: []
+commonMistakes: ["Cambiar los registros MX el primer día, antes de haber copiado el correo antiguo.", "Olvidar las cuentas de Google que no son de personas (info@, facturas@) y los grupos.", "No avisar al equipo de que los archivos compartidos con personas de fuera tendrán enlaces nuevos.", "Dar de baja Google Workspace antes de comprobar que todo se ha copiado."]
+faq: [{"q": "¿Cuánto se tarda?", "a": "En una oficina de 10 a 30 personas, la parte técnica se puede hacer en una o dos semanas. Lo que más tiempo lleva es preparar (inventario, permisos, comunicar al equipo) y el acompañamiento de los primeros días tras el cambio."}, {"q": "¿Se pierde algún correo durante el cambio?", "a": "No debería, si se hace en este orden: copia previa del correo, cambio de MX y una sincronización final. Durante unas horas pueden llegar correos a los dos sitios, y la sincronización final recoge lo que haya entrado en Gmail."}, {"q": "¿Se migran los documentos de Google como Word y Excel?", "a": "Las herramientas de migración convierten los documentos, hojas y presentaciones de Google a formatos de Office. Formatos complejos (fórmulas muy específicas de Google, macros de Apps Script, formularios) pueden no convertirse bien: identifícalos antes."}]
+related: ["/oficina-digital/copias-de-seguridad-pyme/", "/inteligencia-artificial/chatgpt-copilot-o-gemini/"]
+---
+
+Pasar una oficina de Google Workspace a Microsoft 365 parece un problema técnico, pero lo que de verdad decide si sale bien es la **planificación** y cómo se acompaña al equipo los primeros días. La parte técnica tiene herramientas oficiales y está bien documentada.
+
+<Pendiente>Párrafo de introducción con tu experiencia: has acompañado una migración de este tipo en una entidad (sin nombrarla). Tamaño aproximado, por qué decidieron cambiar y cuánto duró. Es lo que diferencia este artículo de la documentación de Microsoft.</Pendiente>
+
+## Las cinco fases
+
+| Fase | Qué se hace | Impacto en el equipo |
+|---|---|---|
+| 1. Inventario | Usuarios, buzones genéricos, grupos, alias, unidades compartidas, aplicaciones conectadas | Ninguno |
+| 2. Preparación | Tenant de Microsoft 365, dominio verificado, usuarios y licencias creados | Ninguno |
+| 3. Copia inicial | Correo, calendarios, contactos y archivos copiados mientras se sigue trabajando en Google | Ninguno |
+| 4. Corte | Cambio de registros MX, sincronización final, configuración de equipos | Un día de cambios |
+| 5. Acompañamiento | Resolver dudas, recolocar accesos directos, dar de baja Google | Primeras dos semanas |
+
+## Fase 1: inventario (lo que más se olvida)
+
+Haz una hoja de cálculo con:
+
+- **Usuarios** y su tamaño de buzón y de Drive. Los buzones muy grandes tardan más en copiarse.
+- **Cuentas que no son personas**: info@, facturas@, administracion@. En Microsoft 365 muchas pasarán a ser **buzones compartidos**, que no consumen licencia.
+- **Grupos de Google** usados como listas de distribución.
+- **Alias** de cada usuario.
+- **Unidades compartidas** de Drive y quién tiene acceso.
+- **Aplicaciones conectadas** con «Iniciar sesión con Google» (CRM, programas de gestión, webs). Habrá que cambiar el acceso de cada una.
+- **Formularios de Google y scripts**: no se migran solos.
+
+## Fase 2: preparar Microsoft 365
+
+1. Contrata el plan que corresponda y **verifica el dominio** añadiendo el registro TXT que pide Microsoft. Todavía **no** cambies los MX.
+2. Crea los usuarios con la misma dirección de correo que tenían en Google y asígnales licencia.
+3. Crea los buzones compartidos y los grupos.
+
+## Fase 3: copiar el correo y los archivos
+
+**Correo, calendarios y contactos.** Exchange Online tiene una migración específica desde Google Workspace en el Centro de administración de Exchange (*Migración → Agregar lote de migración → Migración de Google Workspace*). Necesita preparar en Google una cuenta de servicio con permisos sobre el dominio y habilitar unas API; el asistente de Microsoft guía el proceso y la documentación oficial está enlazada al final.
+
+**Archivos de Drive.** **Migration Manager**, en el Centro de administración de SharePoint, permite conectar con Google Drive, revisar lo que se va a copiar y migrarlo a OneDrive (archivos personales) y a SharePoint (unidades compartidas). Convierte los documentos de Google a formato Office.
+
+Haz primero **una prueba con dos o tres usuarios** y revisa con ellos que todo está.
+
+<Pendiente>Añadir un problema real que surgiera en esta fase y cómo se resolvió (por ejemplo, un buzón demasiado grande, permisos de unidades compartidas, archivos que no se convirtieron).</Pendiente>
+
+## Fase 4: el día del corte
+
+Elige un viernes por la tarde o un día de poca actividad.
+
+1. **Cambia los registros MX** del dominio a los que indica Microsoft 365. Actualiza también el registro SPF para incluir a Microsoft y configura DKIM y DMARC.
+2. Espera a que se propague el cambio (normalmente unas horas).
+3. Lanza una **sincronización final** del correo para recoger lo que haya llegado a Gmail mientras tanto.
+4. Configura Outlook y Teams en los ordenadores y móviles. Si los equipos se van a gestionar con Intune, es buen momento para inscribirlos.
+
+## Fase 5: acompañar y cerrar
+
+- Los primeros días habrá dudas: dónde está tal carpeta, cómo comparto un archivo, por qué no veo el calendario de un compañero. Prevé tiempo para resolverlas en persona.
+- Cambia el acceso de las aplicaciones que usaban la cuenta de Google.
+- **No des de baja Google Workspace inmediatamente.** Mantén al menos una licencia de administración unas semanas por si falta algo.
+- Cuando todo esté comprobado, exporta una copia final con Google Takeout y cierra la suscripción.
+
+## Antes de cerrar: copias de seguridad
+
+Microsoft 365 guarda tus datos y tiene papelera y retención, pero no es lo mismo que una copia de seguridad independiente. Lo explico en [copias de seguridad en una pyme](/oficina-digital/copias-de-seguridad-pyme/).

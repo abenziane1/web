@@ -1,4 +1,4 @@
-export type SearchItemType = "herramienta" | "articulo" | "modelo" | "gasto" | "categoria";
+export type SearchItemType = "articulo" | "categoria";
 
 export interface SearchItem {
   type: SearchItemType;

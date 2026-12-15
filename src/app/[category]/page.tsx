@@ -5,10 +5,6 @@ import { getArticlesByCategory } from "@/lib/content/articles";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { CategoryListing, paginate } from "@/components/category/CategoryListing";
-import { TaxModelCard } from "@/components/tax/TaxModelCard";
-import { getPublishedTaxModels } from "@/lib/content/articles";
-const taxModels = getPublishedTaxModels();
-import { Disclaimer } from "@/components/ui/Disclaimer";
 import { SectionText } from "@/components/ui/SectionText";
 
 export const dynamicParams = false;
@@ -36,22 +32,9 @@ export default async function CategoryPage({ params }: Props) {
     <>
       <PageHeader title={c.title} intro={c.intro} crumbs={[{ name: c.name, href: `/${c.slug}/` }]} />
       <div className="container-page mt-10">
-        {category === "modelos-hacienda" && (
-          <section aria-labelledby="todos-modelos" className="mb-14">
-            <h2 id="todos-modelos" className="text-xl font-semibold text-ink">
-              Modelos
-            </h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {taxModels.map((m) => (
-                <TaxModelCard key={m.code} model={m} />
-              ))}
-            </div>
-          </section>
-        )}
         <h2 className="sr-only">Artículos</h2>
         <CategoryListing category={c} articles={items} page={1} totalPages={totalPages} />
         <SectionText sectionKey={c.slug} className="mt-14" />
-        <Disclaimer className="mt-12" />
       </div>
     </>
   );

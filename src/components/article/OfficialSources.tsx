@@ -8,13 +8,13 @@ export function resolveSources(sources: SourceInput[]) {
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 }
 
-export function OfficialSources({ sources, id = "fuentes-oficiales" }: { sources: SourceInput[]; id?: string }) {
+export function OfficialSources({ sources, id = "fuentes" }: { sources: SourceInput[]; id?: string }) {
   const list = resolveSources(sources);
   if (!list.length) return null;
   return (
     <section aria-labelledby={id} className="mt-12">
       <h2 id={id} className="text-xl font-semibold text-ink">
-        Fuentes oficiales
+        Fuentes
       </h2>
       <ul className="mt-4 space-y-2">
         {list.map((s) => (

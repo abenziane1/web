@@ -7,7 +7,6 @@ import { analyticsConfig } from "@/lib/analytics";
 
 const groups: { title: string; items: { label: string; href: string }[] }[] = [
   { title: "Temas", items: footerNav.temas },
-  { title: "Herramientas", items: footerNav.herramientas },
   { title: "Sobre la web", items: footerNav.confianza },
   { title: "Legal", items: footerNav.legal },
 ];
@@ -15,7 +14,7 @@ const groups: { title: string; items: { label: string; href: string }[] }[] = [
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-line bg-surface">
-      <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_repeat(4,1fr)]">
+      <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="max-w-xs">
           <Logo />
           <p className="mt-3 text-sm leading-relaxed text-muted">{siteConfig.description}</p>
@@ -42,8 +41,8 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <p className="container-page py-5 text-xs leading-relaxed text-muted">
-          © {new Date().getFullYear()} {siteConfig.name}. Contenido informativo. No sustituye el asesoramiento
-          profesional adaptado a tu situación.
+          © {new Date().getFullYear()} {siteConfig.name}. Escrito por personas que trabajan cada día en la
+          digitalización de pequeños negocios.
         </p>
       </div>
     </footer>

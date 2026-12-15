@@ -1,0 +1,106 @@
+---
+title: "Guardar las facturas del correo solas con Power Automate"
+description: "Paso a paso para que los PDF de tus proveedores se guarden solos en SharePoint u OneDrive, con la fecha en el nombre y sin los logos de las firmas."
+slug: "guardar-adjuntos-del-correo-automaticamente"
+published: "2026-12-15"
+updated: "2026-12-15"
+reviewedAt: null
+author: "redaccion"
+reviewer: null
+draft: true
+featured: true
+tool: null
+keywords: ["power automate guardar adjuntos", "guardar facturas correo automaticamente", "power automate sharepoint adjuntos", "automatizar facturas proveedores outlook"]
+sources: [{"title": "Microsoft Learn: documentación de Power Automate", "url": "https://learn.microsoft.com/es-es/power-automate/"}, {"title": "Microsoft Learn: conector de Office 365 Outlook", "url": "https://learn.microsoft.com/es-es/connectors/office365/"}]
+quickAnswer: null
+steps: []
+commonMistakes: ["Guardar todos los adjuntos, incluidos los logos de las firmas de correo.", "Usar solo el nombre original del archivo: dos proveedores que envían «factura.pdf» se sobrescriben.", "Montar el flujo sobre el buzón personal de alguien que puede irse de la empresa en vez de sobre un buzón compartido o una cuenta de servicio."]
+faq: [{"q": "¿Necesito una licencia especial?", "a": "Los conectores de Outlook, OneDrive y SharePoint son estándar, así que este flujo funciona con la mayoría de licencias de Microsoft 365 para empresas que incluyen Power Automate. Si usas conectores premium u otras aplicaciones, puede hacer falta una licencia adicional."}, {"q": "¿Funciona con un buzón compartido, como facturas@?", "a": "Sí, pero el disparador es otro: «Cuando llega un nuevo correo electrónico a un buzón compartido (V2)». El resto del flujo es igual. Es la opción recomendable si las facturas llegan a una dirección común."}, {"q": "¿Y si quiero que además lea el importe de la factura?", "a": "Se puede añadir un paso de extracción con IA (AI Builder u otros servicios) para leer proveedor, fecha e importe y apuntarlos en una lista. Es una segunda fase: primero asegúrate de que el guardado funciona bien durante unas semanas."}]
+related: ["/automatizaciones/power-automate-make-n8n-zapier/", "/automatizaciones/que-automatizar-primero/"]
+---
+
+En casi cualquier oficina hay alguien que, varias veces por semana, abre los correos de proveedores, descarga el PDF de la factura y lo guarda en una carpeta para la gestoría. Son dos minutos cada vez, pero se olvida, se guarda con nombres distintos y a final de trimestre falta alguna.
+
+Este flujo lo hace solo. Se monta en unos 20 minutos.
+
+## Qué vas a conseguir
+
+- Cada correo que llegue con un PDF adjunto a una carpeta concreta de Outlook (o de ciertos remitentes) se procesa automáticamente.
+- El PDF se guarda en una biblioteca de SharePoint o en OneDrive.
+- El nombre lleva delante la fecha de recepción: `2026-12-15_factura-123.pdf`.
+- Se ignoran las imágenes de las firmas y los adjuntos que no son PDF.
+
+## Antes de empezar
+
+1. **Decide desde qué buzón.** Lo ideal es un buzón compartido (por ejemplo, facturas@tuempresa.es) y no el de una persona.
+2. **Crea la carpeta de destino**, por ejemplo una biblioteca de SharePoint «Facturas proveedores» con una subcarpeta por año.
+3. **Crea una regla de Outlook** que mueva los correos de proveedores a una carpeta «Facturas». Así el flujo solo mira esa carpeta y no todo el buzón.
+
+## Paso 1: crear el flujo y el disparador
+
+1. Entra en Power Automate con tu cuenta de Microsoft 365.
+2. **Crear → Flujo de nube automatizado.**
+3. Ponle un nombre claro, por ejemplo «Guardar facturas de proveedores».
+4. Elige el disparador **«Cuando llega un nuevo correo electrónico (V3)»** de Office 365 Outlook.
+5. En las opciones del disparador:
+   - **Carpeta**: la carpeta «Facturas» que creaste.
+   - **Incluir datos adjuntos**: Sí.
+   - **Solo con datos adjuntos**: Sí.
+
+<Pendiente>Captura de pantalla propia del disparador configurado (sin datos reales del buzón).</Pendiente>
+
+## Paso 2: recorrer los adjuntos
+
+Un correo puede traer varios adjuntos, así que hay que tratarlos uno a uno.
+
+1. Añade la acción **«Aplicar a cada uno»** (en el diseñador nuevo puede llamarse «Para cada uno»).
+2. En el campo de entrada, selecciona **Datos adjuntos** del disparador.
+
+## Paso 3: quedarse solo con los PDF
+
+Dentro de «Aplicar a cada uno», añade una **Condición** con dos reglas unidas por «Y»:
+
+| Valor | Operador | Valor |
+|---|---|---|
+| Nombre de datos adjuntos | termina en | `.pdf` |
+| Datos adjuntos Es insertado | es igual a | `false` |
+
+La segunda regla descarta las imágenes incrustadas en el cuerpo del correo, como los logos de las firmas.
+
+<Nota>Algunos proveedores envían `.PDF` en mayúsculas. Para cubrirlo, en lugar del nombre tal cual, usa en la primera regla la expresión `toLower(items('Aplicar_a_cada_uno')?['name'])`. Si tu bucle tiene otro nombre (en el diseñador nuevo puede aparecer como «Para cada uno»), escribe ese nombre con guiones bajos en lugar de espacios.</Nota>
+
+## Paso 4: guardar el archivo
+
+En la rama **«Si es verdadero»** de la condición, añade la acción **«Crear archivo»** de SharePoint (o de OneDrive para la Empresa si prefieres OneDrive):
+
+- **Dirección del sitio**: tu sitio de SharePoint.
+- **Ruta de acceso de la carpeta**: la biblioteca y subcarpeta de destino.
+- **Nombre de archivo**: una expresión que añade la fecha delante del nombre original:
+
+```
+concat(formatDateTime(triggerOutputs()?['body/receivedDateTime'], 'yyyy-MM-dd'), '_', items('Aplicar_a_cada_uno')?['name'])
+```
+
+- **Contenido del archivo**: **Contenido de datos adjuntos**.
+
+Como en el paso anterior, si tu bucle se llama distinto, cambia `Aplicar_a_cada_uno` por su nombre.
+
+Guarda el flujo.
+
+## Paso 5: probar y vigilar
+
+1. Pulsa **Probar → Manualmente** y envía un correo de prueba con un PDF a la carpeta.
+2. Comprueba que el archivo aparece con la fecha delante.
+3. Envía otro con una imagen en la firma y un adjunto que no sea PDF: no deberían guardarse.
+4. Revisa el **historial de ejecuciones** del flujo durante la primera semana.
+
+Power Automate avisa por correo al propietario cuando un flujo falla de forma repetida. Asegúrate de que ese correo llega a alguien que lo lea.
+
+## Mejoras cuando ya funcione
+
+- **Una subcarpeta por mes**: usa una expresión similar a la del nombre en la ruta de la carpeta.
+- **Mover el correo procesado** a una carpeta «Facturas guardadas» con la acción «Mover correo electrónico (V2)».
+- **Aviso en Teams** cuando llegue una factura de un proveedor concreto.
+- **Leer los datos de la factura** con IA para anotarlos en una lista, como segunda fase.
+
+<Pendiente>Si has montado este flujo (o uno parecido) para algún cliente, añade qué variante usasteis y cuánto tiempo ahorra al mes.</Pendiente>

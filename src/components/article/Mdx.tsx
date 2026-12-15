@@ -5,7 +5,6 @@ import type { ComponentProps, ReactNode } from "react";
 import { slugify } from "@/lib/content/slugify";
 import { Pending } from "@/components/ui/Pending";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { toolMap } from "@data/tools";
 
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -29,13 +28,6 @@ function A({ href = "", children, ...rest }: ComponentProps<"a">) {
   );
 }
 
-/** Enlace a una herramienta del registro: <ToolLink slug="calculadora-iva">texto</ToolLink> */
-function ToolLink({ slug, children }: { slug: string; children?: ReactNode }) {
-  const tool = toolMap[slug];
-  if (!tool) throw new Error(`ToolLink: herramienta desconocida "${slug}"`);
-  return <Link href={`/herramientas/${slug}/`}>{children ?? tool.name}</Link>;
-}
-
 function Nota({ children }: { children: ReactNode }) {
   return <div className="not-prose my-6 rounded-md border-l-4 border-ink-soft bg-surface px-4 py-3 text-[15px] leading-relaxed text-text">{children}</div>;
 }
@@ -46,7 +38,6 @@ const components = {
   a: A,
   Pendiente: Pending,
   Pending,
-  ToolLink,
   Nota,
   AdSlot,
 };
