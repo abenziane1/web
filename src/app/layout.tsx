@@ -9,9 +9,21 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
 import { analyticsConfig } from "@/lib/analytics";
 
-const publicSans = localFont({
-  src: "../../node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2",
-  variable: "--font-public-sans",
+/** Texto de lectura */
+const sourceSans = localFont({
+  src: [
+    { path: "../../node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2", style: "normal" },
+    { path: "../../node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-italic.woff2", style: "italic" },
+  ],
+  variable: "--font-source",
+  display: "swap",
+  weight: "200 900",
+});
+
+/** Titulares, rótulos y numeración: grotesca técnica con eje de anchura */
+const archivo = localFont({
+  src: "../../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2",
+  variable: "--font-archivo",
   display: "swap",
   weight: "100 900",
 });
@@ -43,7 +55,7 @@ const brandVars = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={siteConfig.language} className={publicSans.variable} style={brandVars}>
+    <html lang={siteConfig.language} className={`${sourceSans.variable} ${archivo.variable}`} style={brandVars}>
       <body className="flex min-h-screen flex-col font-sans">
         <Header />
         <main id="contenido" className="flex-1">

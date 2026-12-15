@@ -3,6 +3,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import type { ComponentProps, ReactNode } from "react";
 import { slugify } from "@/lib/content/slugify";
+import { isPublishedHref } from "@/lib/content/articles";
 import { Pending } from "@/components/ui/Pending";
 import { AdSlot } from "@/components/ads/AdSlot";
 
@@ -14,6 +15,10 @@ function textOf(node: ReactNode): string {
 }
 
 function A({ href = "", children, ...rest }: ComponentProps<"a">) {
+  // Enlaces a guías que aún son borrador: se muestran como texto para no dar 404
+  if (href.startsWith("/") && !isPublishedHref(href.split("#")[0] ?? href)) {
+    return <span>{children}</span>;
+  }
   if (href.startsWith("/") || href.startsWith("#")) {
     return (
       <Link href={href} {...rest}>
@@ -29,7 +34,21 @@ function A({ href = "", children, ...rest }: ComponentProps<"a">) {
 }
 
 function Nota({ children }: { children: ReactNode }) {
-  return <div className="not-prose my-6 rounded-md border-l-4 border-ink-soft bg-surface px-4 py-3 text-[15px] leading-relaxed text-text">{children}</div>;
+  return (
+    <div role="note" className="not-prose my-7 rounded-md border border-spot/30 bg-spot-tint px-5 py-4 text-[1rem] leading-relaxed text-ink [&_p]:m-0">
+      <p className="label mb-1.5 text-spot">Nota</p>
+      {children}
+    </div>
+  );
+}
+
+function Atencion({ children }: { children: ReactNode }) {
+  return (
+    <div role="note" className="not-prose my-7 rounded-md border border-[#D9AE1F] bg-[#FFF8E1] px-5 py-4 text-[1rem] leading-relaxed text-ink [&_p]:m-0">
+      <p className="label mb-1.5 inline-block rounded-[2px] bg-caution px-1.5 py-0.5 text-ink">Atención</p>
+      {children}
+    </div>
+  );
 }
 
 const components = {
@@ -39,6 +58,7 @@ const components = {
   Pendiente: Pending,
   Pending,
   Nota,
+  Atencion,
   AdSlot,
 };
 

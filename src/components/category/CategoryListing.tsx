@@ -26,13 +26,13 @@ export function CategoryListing({
   totalPages: number;
 }) {
   if (!articles.length) {
-    return <p className="text-muted">Estamos preparando los contenidos de esta sección.</p>;
+    return <p className="max-w-3xl border-y border-line py-6 text-muted">Las primeras guías de esta sección están en preparación. Mientras tanto, puedes consultar el <Link href="/" className="font-semibold text-spot underline">índice completo</Link>.</p>;
   }
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="max-w-3xl border-b border-line">
         {articles.map((a) => (
-          <ArticleCard key={a.href} article={a} />
+          <ArticleCard key={a.href} article={a} showCategory={false} />
         ))}
       </div>
       {totalPages > 1 && (

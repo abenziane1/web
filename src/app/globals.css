@@ -2,34 +2,56 @@
 @plugin "@tailwindcss/typography";
 
 /*
- * Los colores de marca se inyectan desde src/config/site.ts como variables
- * CSS en <html> (--brand-ink, etc.). Aquí solo se mapean a tokens de Tailwind.
+ * Sistema visual «manual técnico»: papel blanco, tinta casi negra y una
+ * sola tinta directa (azul de manual) para numeración, enlaces y marca.
+ * El amarillo de aviso solo se usa en los bloques «Atención».
+ * Los colores base se inyectan desde src/config/site.ts.
  */
 @theme inline {
   --color-ink: var(--brand-ink);
   --color-ink-soft: var(--brand-ink-soft);
+  --color-spot: var(--brand-ink-soft);
+  --color-spot-tint: #E9F1FA;
   --color-accent: var(--brand-accent);
   --color-pending: var(--brand-pending);
   --color-surface: var(--brand-surface);
   --color-line: var(--brand-line);
-  --color-text: #1B2430;
-  --color-muted: #5A6675;
-  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-caution: #F2C230;
+  --color-text: #1F242B;
+  --color-muted: #545B66;
+  --font-sans: var(--font-source), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-archivo), var(--font-source), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
+    scrollbar-color: #B7BFCA transparent;
   }
   body {
     @apply bg-white text-text antialiased;
+    font-size: 17px;
     font-feature-settings: "kern", "liga";
+    caret-color: var(--brand-ink-soft);
+  }
+  ::selection {
+    background: #CFE0F5;
+    color: var(--brand-ink);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
   }
   :focus-visible {
-    outline: 3px solid var(--brand-ink-soft);
-    outline-offset: 2px;
-    border-radius: 3px;
+    outline: 2px solid var(--brand-ink-soft);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -44,30 +66,200 @@
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+/* Rótulo técnico: versalitas condensadas de Archivo */
+@utility label {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-stretch: 80%;
+  font-weight: 650;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
-  /* Filas de liquidación: concepto ....... importe */
-  .ledger-row {
-    @apply flex items-baseline gap-2 py-1.5;
+  .display {
+    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    font-stretch: 88%;
+    font-weight: 720;
+    letter-spacing: -0.02em;
   }
-  .ledger-row .leader {
-    @apply flex-1 border-b border-dotted border-line translate-y-[-4px];
-  }
-  .ledger-total {
-    border-bottom: 3px double var(--brand-ink);
-  }
-  .field-input {
-    @apply block w-full rounded-md border border-line bg-white px-3 py-2.5 text-lg text-text
-      tabular-nums placeholder:text-muted/60 focus:border-ink-soft focus:outline-none focus:ring-2 focus:ring-ink-soft/25;
+  /* Línea de puntos guía, como en el índice de un manual */
+  .leader {
+    @apply min-w-6 flex-1 self-end border-b border-dotted border-[#AEB6C1];
+    transform: translateY(-0.4em);
   }
 }
 
-/* Tablas del contenido: legibles y con scroll horizontal propio */
-.prose table {
-  @apply block overflow-x-auto;
+/* ---------- Columna de lectura ---------- */
+
+.manual-prose {
+  counter-reset: seccion;
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
-.prose :where(h2, h3) {
-  scroll-margin-top: 5rem;
+.manual-prose :where(h2, h3) {
+  scroll-margin-top: 6rem;
+}
+/* Cada apartado lleva su número de sección, como en un manual */
+.manual-prose > h2 {
+  counter-increment: seccion;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--brand-line);
+}
+.manual-prose > h2::before {
+  content: counter(seccion);
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding-inline: 0.35rem;
+  border-radius: 3px;
+  background: var(--brand-ink-soft);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-stretch: 85%;
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-0.12em);
+}
+/* Pasos numerados: círculo con la tinta del manual */
+.manual-prose ol {
+  list-style: none;
+  counter-reset: paso;
+  padding-left: 0;
+}
+.manual-prose ol > li {
+  counter-increment: paso;
+  position: relative;
+  padding-left: 2.6rem;
+}
+.manual-prose ol > li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 1.5px solid var(--brand-ink-soft);
+  border-radius: 999px;
+  color: var(--brand-ink-soft);
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.manual-prose ul > li::marker {
+  color: var(--brand-ink-soft);
+}
+/* Casillas de las listas de comprobación */
+.manual-prose ul.contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+.manual-prose .task-list-item input {
+  accent-color: var(--brand-ink-soft);
+  margin-right: 0.6rem;
+  transform: translateY(1px);
+}
+/* Tablas como fichas técnicas */
+.manual-prose table {
+  display: table;
+  width: 100%;
+  font-size: 0.95rem;
+  border: 1px solid var(--brand-line);
+  border-radius: 4px;
+}
+@media (max-width: 640px) {
+  .manual-prose table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+.manual-prose thead th {
+  background: var(--brand-surface);
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-stretch: 88%;
+  font-weight: 650;
+  color: var(--brand-ink);
+  border-bottom: 1px solid var(--brand-line);
+}
+.manual-prose td, .manual-prose th {
+  padding: 0.6rem 0.8rem !important;
+  vertical-align: top;
+}
+.manual-prose tbody tr + tr td {
+  border-top: 1px solid var(--brand-line);
+}
+/* Código: instrucciones y fórmulas para copiar */
+.manual-prose pre {
+  background: #F6F8FB !important;
+  color: var(--brand-ink) !important;
+  border: 1px solid var(--brand-line);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.manual-prose :not(pre) > code {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-line);
+  border-radius: 3px;
+  padding: 0.05em 0.35em;
+  font-weight: 500;
+  font-size: 0.88em;
+}
+.manual-prose :not(pre) > code::before,
+.manual-prose :not(pre) > code::after {
+  content: none;
+}
+
+/* ---------- Lámina de portada ---------- */
+.lamina-texto {
+  fill: #fff;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 15px;
+  font-weight: 650;
+}
+.lamina-num {
+  fill: #fff;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+}
+.flow-line {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: dibujar 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+.flow-line-2 {
+  animation-delay: 0.9s;
+}
+.flow-doc {
+  offset-path: path("M150 112 H236 Q254 112 254 130 V300 Q254 328 282 328 H330");
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+  animation: recorrer 5s cubic-bezier(0.65, 0, 0.35, 1) 1.6s infinite;
+}
+@keyframes dibujar {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes recorrer {
+  0% { offset-distance: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  55% { offset-distance: 100%; opacity: 1; }
+  70%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-line { stroke-dashoffset: 0; animation: none; }
+  .flow-doc { animation: none; offset-distance: 100%; }
 }

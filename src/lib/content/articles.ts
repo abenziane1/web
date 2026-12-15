@@ -60,6 +60,8 @@ function parseFile(filePath: string, category: CategorySlug): Article {
     commonMistakes: toArray(d.commonMistakes),
     faq: toArray(d.faq),
     related: toArray(d.related),
+    level: typeof d.level === "string" ? d.level : null,
+    tools: toArray(d.tools),
   };
   const words = content.split(/\s+/).length;
   return {
